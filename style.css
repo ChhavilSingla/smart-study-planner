@@ -69,3 +69,23 @@ nav button[aria-pressed=true]{background:#204c44;box-shadow:0 6px 12px #204c4426
 .session.done{opacity:.74}
 #demo{width:100%;background:#fbe0bf;color:#694021}
 @media(max-width:720px){.hero{padding:24px 16px 125px}.hero>div:first-of-type{max-width:100%}.sky{height:170px;top:auto}.hero:after{background:linear-gradient(#ffefd9 0 calc(100% - 170px),transparent calc(100% - 75px))}#ring{position:absolute;bottom:15px;left:16px;width:66px}.session{padding:11px}h2{font-size:20px}}
+dialog.experience{padding:0;overflow:auto;overscroll-behavior:contain;max-height:92dvh;box-shadow:0 32px 100px #0004;animation:none}
+dialog.experience::backdrop{background:#11162799;backdrop-filter:blur(9px)}
+.experience button{touch-action:manipulation}
+.timer{max-width:100%;flex-wrap:wrap;gap:5px}
+#expand{background:#e5ecdf;color:#15443d;border-radius:40px}
+#room{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#2c4342;color:white}
+.panorama,.panorama:after{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.panorama:after{content:"";background:linear-gradient(#2a1b2050,#111d2366 55%,#002a2ccc)}
+.panorama .sky{z-index:auto;top:0;height:100%;width:114%;left:-7%;transition:filter 1.2s}
+.dusk .sky{filter:hue-rotate(213deg) brightness(.52) saturate(1.4)}
+.roomtop{position:relative;display:flex;justify-content:space-between;padding:20px}
+#room button{border-radius:40px;background:#132b32a6;border:1px solid #fff6;padding:12px 21px}
+#room #play{background:#fff7e6;color:#233d38}
+.centered{position:relative;text-align:center;display:grid;justify-items:center;align-content:center;gap:20px;padding:18px;min-height:calc(100dvh - 100px);text-shadow:0 1px 6px #13242e}
+#target{font:24px Georgia;overflow-wrap:anywhere;max-width:min(90vw,620px)}
+.dial{display:grid;place-items:center;width:min(68vw,43vh,390px);aspect-ratio:1;position:relative;border-radius:50%;background:#10282f26;backdrop-filter:blur(8px)}
+.dial svg{position:absolute;inset:0;width:100%;transform:rotate(-90deg);fill:none;stroke:#fff4;stroke-width:2}
+#elapsed{stroke:#fff1b9;stroke-width:4;transition:stroke-dashoffset .5s}
+#bigClock{font-size:min(16vw,10vh,86px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+@media(max-width:470px){#expand{width:100%}.timer{justify-content:center}}

@@ -120,3 +120,47 @@ $('focus').onclick=()=>{
 }
 $('reset').onclick=()=>{remaining=1800000;deadline=0;tick()}
 setInterval(tick,1000)
+
+// Optional animation layer. The controls also work offline.
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+function revealPanel(panel){
+  panel.showModal()
+  if(!still.matches && window.gsap){
+    gsap.fromTo(panel,{y:20,scale:.97,opacity:0},{y:0,scale:1,opacity:1,duration:.34,ease:'power3.out',overwrite:true,clearProps:'transform,opacity'})
+    gsap.fromTo(panel.querySelectorAll('.step'),{y:12,opacity:0},{y:0,opacity:1,stagger:.055,delay:.08,duration:.3,overwrite:true,clearProps:'transform,opacity'})
+  }
+}
+const room=$('room')
+const view=document.querySelector('.sky').cloneNode(true)
+view.querySelector('#haze').id='roomHaze'
+view.querySelector('[fill^="url"]').setAttribute('fill','url(#roomHaze)')
+view.querySelector('#fir').id='roomFir'
+view.querySelectorAll('use').forEach(tree=>tree.setAttribute('href','#roomFir'))
+room.querySelector('.panorama').append(view)
+function syncRoom(){
+  if(!room.open)return
+  $('bigClock').textContent=$('clock').textContent
+  $('play').textContent=$('focus').textContent
+  $('elapsed').style.strokeDashoffset=100*remaining/1800000
+}
+$('expand').onclick=()=>{
+  const next=schedule(state,today)[0].slots[0]
+  const goal=state.goals.find(g=>g.id===next)
+  $('target').textContent=goal?goal.subject+' · '+goal.task:'Free focus session'
+  revealPanel(room)
+  syncRoom()
+}
+$('scene').onclick=()=>{
+  $('scene').textContent=room.classList.toggle('dusk')?'☀ Sunrise':'☾ Dusk'
+}
+$('play').onclick=()=>{$('focus').click();syncRoom()}
+$('restart').onclick=()=>{$('reset').click();syncRoom()}
+$('leave').onclick=()=>room.close()
+setInterval(syncRoom,500)
+room.onpointermove=e=>{
+  if(!still.matches && window.gsap && e.pointerType==='mouse'){
+    const x=(e.clientX/innerWidth-.5)*24
+    gsap.to(view,{x,duration:.9,overwrite:true})
+    gsap.to(view.querySelector('g[fill]'),{x:x*1.8,duration:1,overwrite:true})
+  }
+}
