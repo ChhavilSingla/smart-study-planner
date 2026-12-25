@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:#173c34;font:15px/1.5 system-ui,sans-serif}
+main,header{width:min(1100px,94%);margin:auto}
+header,.row,.hero,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:24px 0;font-size:19px}
+header span{color:#008464;font-size:28px;vertical-align:middle}
+button,input,select{border:0;border-radius:10px;font:600 14px system-ui;padding:11px 15px}
+button{cursor:pointer;background:#12644e;color:white}
+button:hover{filter:brightness(.91)}
+.hero{background:#123e36;color:white;border-radius:24px;padding:36px 5%;margin-bottom:22px}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:9px 0}
+small{font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#14735d}
+.hero small{color:#c4f593}
+#ring,#ring b{display:grid;place-items:center;border-radius:50%}
+#ring{width:124px;aspect-ratio:1;flex:none;background:conic-gradient(#c4f593 var(--pct),#31594f 0)}
+#ring b{background:#123e36;width:83%;height:83%;font-size:24px}
+.columns{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start}
+article,aside,dialog{padding:25px;background:white;border:1px solid #e3e6de;border-radius:20px;color:inherit;min-width:0}
+nav{margin:22px 0;gap:5px}
+nav button{flex:1;padding:10px 0;font-size:12px}
+nav b{display:block;font-size:20px;margin:5px}
+.light,nav button,select{background:#edf4ed;color:#285144}
+[aria-pressed=true]{background:#174e41;color:white}
+.session,aside section{border-top:1px solid #e5ebe8;padding:18px 0;font-size:13px;color:#59716b;overflow-wrap:anywhere}
+aside section{margin-top:14px;padding-bottom:0}
+h3{font-size:17px;color:#173c34;margin:5px 0}
+.session>div+div{text-align:center;flex:none}
+.text{background:transparent;color:#346b60;font-size:12px;padding:8px 6px;text-decoration:underline}
+.session .text{display:block}
+progress{display:block;width:100%;accent-color:#148060;margin:8px 0}
+.done h3{text-decoration:line-through}
+footer{text-align:center;padding:30px;color:#60766e;font-size:13px}
+dialog{width:min(400px,94%)}
+dialog::backdrop{background:#0c282485}
+label{display:block;margin:14px 0}
+input,label select{width:100%;border:1px solid #cedbd4;margin-top:4px}
+@media(max-width:800px){.columns{grid-template-columns:1fr}article,aside{padding:15px}#ring{width:78px}#ring b{font-size:17px}header{font-size:15px}h2{font-size:18px}button,select{padding:10px;font-size:13px}.hero{padding:24px 14px;font-size:13px}nav{gap:3px}nav button{font-size:10px}nav b{margin:4px 0}.session .text{max-width:90px}}

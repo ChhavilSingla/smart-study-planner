@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Study Planner</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><span>✳</span> Smart Study Planner</strong><button id="add">＋ Add goal</button></header>
+<main>
+<section class="hero"><div><small id="today"></small><h1 id="headline"></h1><div id="summary"></div></div><div id="ring"></div></section>
+<div class="columns"><article>
+<div class="row"><h2>Study schedule</h2><select id="capacity" aria-label="Daily study time"></select></div>
+<nav id="week" aria-label="Select day"></nav>
+<div id="agenda"></div>
+</article>
+<aside><h2>My goals</h2><div id="goals"></div><button class="light" id="demo">Try a sample week</button></aside></div>
+<footer>30-minute sessions · Saved in this browser · Unfinished work rolls forward daily</footer>
+</main>
+<dialog id="modal"><form id="form">
+<h2 id="title">Add goal</h2>
+<label>Subject<input name="subject" required maxlength="35" pattern=".*\S.*" placeholder="Computer Networks"></label>
+<label>Study goal<input name="task" required maxlength="70" pattern=".*\S.*" placeholder="Revise routing protocols"></label>
+<label>Deadline<input type="date" name="due" required></label>
+<label>Total sessions (30 min each)<input name="sessions" type="number" required min="1" max="200" value="4"></label>
+<label>Priority<select name="priority"><option value="3">High</option><option selected value="2">Medium</option><option value="1">Low</option></select></label>
+<div class="row"><button type="button" class="light" id="cancel">Cancel</button><button>Save goal</button></div>
+</form></dialog>
+<script src="planner.js"></script><script src="app.js"></script>
+</html>
