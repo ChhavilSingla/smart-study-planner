@@ -103,3 +103,20 @@ setInterval(refresh,30000)
 window.addEventListener('focus',refresh)
 window.addEventListener('storage',e=>{if(e.key===key && e.newValue){state=JSON.parse(e.newValue);render()}})
 render()
+
+// Use elapsed wall time so background tabs do not slow the timer.
+let remaining=1800000, deadline=0
+function tick(){
+  if(deadline) remaining=Math.max(0,deadline-Date.now())
+  if(!remaining) deadline=0
+  const seconds=Math.ceil(remaining/1000)
+  $('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
+  $('focus').textContent=deadline?'Ⅱ Pause':!remaining?'✓ Start again':remaining<1800000?'▶ Resume':'▶ Start focus'
+}
+$('focus').onclick=()=>{
+  if(deadline){tick();deadline=0}
+  else deadline=Date.now()+(remaining||1800000)
+  tick()
+}
+$('reset').onclick=()=>{remaining=1800000;deadline=0;tick()}
+setInterval(tick,1000)

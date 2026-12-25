@@ -6,7 +6,20 @@
 <link rel="stylesheet" href="style.css">
 <header><strong><span>✳</span> Smart Study Planner</strong><button id="add">＋ Add goal</button></header>
 <main>
-<section class="hero"><div><small id="today"></small><h1 id="headline"></h1><div id="summary"></div></div><div id="ring"></div></section>
+<section class="hero">
+<svg class="sky" aria-hidden="true" viewBox="0 0 1100 300" preserveAspectRatio="xMaxYMax slice">
+<defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="#ffd6ac"/><stop offset="1" stop-color="#ffeeda"/></linearGradient>
+<path id="fir" d="M0 0l-12 36 6-3-12 30 9-5-14 32h46L9 58l9 5L6 33l6 3Z"/></defs>
+<path fill="url(#haze)" d="M0 0h1100v300H0z"/>
+<circle cx="822" cy="109" r="68" fill="#fffae2"/>
+<g class="birds" fill="none" stroke="#855540" stroke-width="2"><path d="M704 72q10-4 17 6 3-9 14-11m-75 31q8-4 14 4 4-8 13-9m65-50q7-2 11 4 4-7 11-6"/></g>
+<path fill="#eda882" d="M0 270L450 176 526 185 605 144 689 170 767 126 834 163 975 81 1100 132V300H0Z"/>
+<path fill="#a88371" d="M260 300L660 178 739 202 820 178 960 130 1100 188V300Z"/>
+<path fill="#517766" d="M0 300Q470 142 790 240Q950 151 1100 144V300Z"/>
+<g fill="#204c44"><path d="M0 300Q520 210 730 282Q900 224 1100 194V300Z"/>
+<use href="#fir" x="997" y="134"/><use href="#fir" x="1042" y="124"/><use href="#fir" x="1078" y="109"/><use href="#fir" x="946" y="158"/><use href="#fir" x="710" y="199"/></g>
+</svg><div><small id="today"></small><h1 id="headline"></h1><div id="summary"></div>
+<div class="timer"><button id="focus">▶ Start focus</button><time id="clock">30:00</time><button aria-label="Reset timer" id="reset">↻</button></div></div><div id="ring"></div></section>
 <div class="columns"><article>
 <div class="row"><h2>Study schedule</h2><select id="capacity" aria-label="Daily study time"></select></div>
 <nav id="week" aria-label="Select day"></nav>
