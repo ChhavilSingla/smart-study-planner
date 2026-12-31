@@ -1,5 +1,7 @@
 # Smart Study Planner
 
+**[Live demo · Open Smart Study Planner](https://chhavilsingla.github.io/smart-study-planner/)**
+
 Turn study goals into a rolling seven-day timetable. Set a daily time budget, choose priorities and deadlines, and see how much work remains today.
 
 ## Run locally
